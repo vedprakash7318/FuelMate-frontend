@@ -1,31 +1,42 @@
 
 workflows:
-  fuelsathi-android:
-    name: FuelSathi Test APK
+  fuelsathi-playstore-release:
+    name: FuelSathi Play Store Release
     max_build_duration: 60
     instance_type: mac_mini_m2
 
     environment:
-      node: v22.11.0
+      android_signing:
+        - fuelsathi_release
+
+      vars:
+        PACKAGE_NAME: "in.ervedprakash.fuelsathi"
+
+      node: v20.19.0
 
     scripts:
       - name: Install Dependencies
-        script: npm ci
+        script: |
+          npm install
 
       - name: Build React App
-        script: npm run build
+        script: |
+          npm run build
 
-      - name: Sync Capacitor
-        script: npx cap sync android
+      - name: Sync Capacitor Android
+        script: |
+          npx cap sync android
 
-      - name: Setup Android SDK
-        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Set Android SDK Location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
 
-      - name: Build Debug APK
+      - name: Build Signed Release AAB
         script: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease
 
     artifacts:
-      - android/app/build/outputs/apk/debug/app-debug.apk
+      - android/app/build/outputs/**/*.aab
+      - android/app/build/outputs/**/output-metadata.json
