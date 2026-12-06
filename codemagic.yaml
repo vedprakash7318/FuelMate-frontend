@@ -1,4 +1,3 @@
-
 workflows:
   fuelsathi-playstore-release:
     name: FuelSathi Play Store Release
@@ -12,6 +11,7 @@ workflows:
       vars:
         PACKAGE_NAME: "in.ervedprakash.fuelsathi"
 
+      java: 21
       node: v22.21.1
 
     scripts:
@@ -27,9 +27,17 @@ workflows:
         script: |
           npx cap sync android
 
-      - name: Set Android SDK Location
+      - name: Set Android SDK Location & Ensure API 36
         script: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+          SDKMANAGER_BIN="${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER_BIN" ]; then
+            yes | "$SDKMANAGER_BIN" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER_BIN" "platforms;android-36" "build-tools;36.0.0"
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            yes | sdkmanager --licenses > /dev/null 2>&1 || true
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
 
       - name: Build Signed Release AAB
         script: |

@@ -141,7 +141,7 @@ const MobileLayout = ({ children }) => {
         )}
 
         {/* Top App Header */}
-        <header className="sticky top-0 z-40 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-950 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-md">
+        <header className="sticky top-0 z-40 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-950 text-white px-3.5 pb-2.5 sm:px-4 sm:pb-3 safe-top shadow-md">
           <div className="flex items-center justify-between gap-2">
             {/* Left: Hamburger & Pump Name / User Avatar */}
             <div className="flex items-center gap-2 overflow-hidden min-w-0">
@@ -285,7 +285,7 @@ const MobileLayout = ({ children }) => {
             />
             <div className="fixed inset-y-0 left-0 max-w-xs w-full bg-white shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
               {/* Drawer Header */}
-              <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white p-5">
+              <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white p-5 safe-top">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20">
                     <Fuel className="w-6 h-6 text-amber-400" />
@@ -346,7 +346,7 @@ const MobileLayout = ({ children }) => {
               </div>
 
               {/* Drawer Footer */}
-              <div className="p-4 border-t border-slate-100 bg-slate-50">
+              <div className="p-4 border-t border-slate-100 bg-slate-50 safe-bottom">
                 <button
                   onClick={handleLogout}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm transition-colors border border-rose-200"
