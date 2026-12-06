@@ -12,7 +12,7 @@ workflows:
       vars:
         PACKAGE_NAME: "in.ervedprakash.fuelsathi"
 
-      node: v20.19.0
+      node: v22.21.1
 
     scripts:
       - name: Install Dependencies
